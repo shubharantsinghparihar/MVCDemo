@@ -1,0 +1,45 @@
+﻿@{
+    Layout = "~/Views/Shared/Master.cshtml";
+}
+
+
+<div class="table-responsive">
+   <h1>Sign In Here</h1>
+   <form method="post" action="/Login/SignIn">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <td>User Name</td>
+                    <td>
+                        <input type="text" name="UserName" />
+                    </td>
+                    <td style="color: red">
+                        @Html.ValidationMessage("UserName")
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Password</td>
+                    <td>
+                        <input type="password" name="Password" />
+                    </td>
+                    <td style="color: red">
+                        @Html.ValidationMessage("Password")
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="3">
+                        <center>
+                            <input type="submit" name="btnLogin" value="Sign In" />
+                        </center>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <hr />
+        <p class="alert-danger">
+            @ViewBag.Message
+        </p>
+   </form>
+</div>

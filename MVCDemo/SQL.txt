@@ -1,0 +1,20 @@
+﻿CREATE TABLE Student
+(
+	[No] INT NOT NULL identity PRIMARY KEY, 
+    [Name] VARCHAR(50) NULL, 
+    [Age] INT NULL, 
+    [EMail] VARCHAR(50) NULL, 
+    [Address] VARCHAR(50) NULL,
+	[IsEMailValidated] bit NULL
+)
+
+
+
+CREATE PROCEDURE AddRecord
+	@Name varchar(50),
+	@Address varchar(50),
+	@EMail varchar(50),
+	@Age int
+AS
+	insert into Student(Name, Address, Age, EMail, IsEMailValidated) values (@Name,@Address,@Age,@EMail,'false')
+RETURN 0
